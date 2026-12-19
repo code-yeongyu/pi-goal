@@ -11,11 +11,11 @@ export function validateObjective(value: string, fullTextFileName: string): Vali
 	const objective = value.trim();
 	if (objective.length === 0) throw new Error("objective must not be empty");
 
-	const codePoints = [...objective];
+	const codePoints = Array.from(objective);
 	if (codePoints.length <= MAX_OBJECTIVE_LENGTH) return { objective, truncated: false };
 
 	const marker = truncationMarker(fullTextFileName);
-	const payloadBudget = MAX_OBJECTIVE_LENGTH - [...marker].length;
+	const payloadBudget = MAX_OBJECTIVE_LENGTH - Array.from(marker).length;
 	const whitespaceCut = nearestWhitespaceCut(codePoints, payloadBudget);
 	const payload = codePoints.slice(0, whitespaceCut ?? payloadBudget).join("");
 	return {

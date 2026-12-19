@@ -56,14 +56,15 @@ bun run test
 npm pack --dry-run
 ```
 
-Consumers that install with npm can still use the lockfile:
+Consumers that install with npm can still use the lockfile. Development checks and lint regression tests require Bun 1.5.0 with either package manager:
 
 ```bash
 npm ci
+npm run check
 npm test
 ```
 
-The implementation is strict TypeScript and mirrors sibling pi extension metadata, CI, and package layout. `bun run check` runs `tsgo --noEmit`, `biome check .`, and the TypeScript no-excuse checker.
+`bun run check` runs TypeScript 7.1.2 (`tsc --noEmit`), `bun lint --no-script --type-aware` and `bun fmt --no-script --check`. Bun loads the no-excuse rules from `scripts/no-excuse.ts` through `.oxlintrc.json`; no separate checker is needed.
 
 ## Related
 

@@ -29,11 +29,10 @@
 	"scripts": {
 		"test": "vitest --run",
 		"test:watch": "vitest",
-		"typecheck": "tsgo --noEmit",
-		"lint": "biome check .",
-		"lint:fix": "biome check --write .",
-		"no-excuse": "bun --install=fallback ./scripts/check-no-excuse-rules.ts src test scripts",
-		"check": "tsgo --noEmit && biome check . && bun run no-excuse"
+		"typecheck": "tsc --noEmit",
+		"lint": "bun lint --no-script --type-aware --no-inline-config --deny-warnings src test scripts && bun fmt --no-script --check src test scripts",
+		"lint:fix": "bun lint --no-script --type-aware --no-inline-config --deny-warnings --fix src test scripts && bun fmt --no-script src test scripts",
+		"check": "tsc --noEmit && bun run lint"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-ai": "*",
@@ -42,15 +41,13 @@
 		"typebox": "*"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.14",
-		"@earendil-works/pi-ai": "0.87.1",
-		"@earendil-works/pi-coding-agent": "0.87.1",
-		"@earendil-works/pi-tui": "0.87.1",
-		"@types/node": "26.6.2",
-		"@typescript/native-preview": "7.0.0-dev.20260707.2",
-		"@vitest/coverage-v8": "5.0.1",
-		"typescript": "7.0.2",
-		"vitest": "5.0.1"
+		"@earendil-works/pi-ai": "1.10.0",
+		"@earendil-works/pi-coding-agent": "1.10.0",
+		"@earendil-works/pi-tui": "1.10.0",
+		"@types/node": "26.6.12",
+		"@vitest/coverage-v8": "5.1.2",
+		"typescript": "7.1.2",
+		"vitest": "5.1.2"
 	},
 	"engines": {
 		"node": ">=22.19.0"

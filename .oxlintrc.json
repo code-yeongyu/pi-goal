@@ -1,0 +1,74 @@
+{
+	"plugins": ["typescript", "unicorn", "oxc"],
+	"jsPlugins": ["./scripts/no-excuse.ts"],
+	"options": {
+		"typeAware": true
+	},
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"array-callback-return": "error",
+		"default-case-last": "error",
+		"eqeqeq": [
+			"error",
+			"always",
+			{
+				"null": "ignore"
+			}
+		],
+		"no-case-declarations": "error",
+		"no-constructor-return": "error",
+		"no-control-regex": "off",
+		"no-dupe-args": "error",
+		"no-duplicate-imports": [
+			"error",
+			{
+				"allowSeparateTypeImports": true
+			}
+		],
+		"no-empty": "error",
+		"no-excuse/no-any-assertion": "error",
+		"no-excuse/no-enum": "error",
+		"no-excuse/no-ts-expect-error": "error",
+		"no-excuse/no-ts-ignore": "error",
+		"no-excuse/no-unknown-assertion": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-label-var": "error",
+		"no-new-wrappers": "error",
+		"no-octal": "error",
+		"no-prototype-builtins": "error",
+		"no-redeclare": "error",
+		"no-regex-spaces": "error",
+		"no-self-compare": "error",
+		"no-sequences": "error",
+		"no-template-curly-in-string": "error",
+		"no-unexpected-multiline": "error",
+		"no-unsafe-finally": "error",
+		"no-useless-constructor": "error",
+		"no-var": "error",
+		"prefer-const": "error",
+		"prefer-exponentiation-operator": "error",
+		"prefer-numeric-literals": "error",
+		"prefer-regex-literals": "error",
+		"prefer-rest-params": "error",
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-empty-interface": "off",
+		"typescript/no-explicit-any": "error",
+		"typescript/no-extraneous-class": "error",
+		"typescript/no-inferrable-types": "error",
+		"typescript/no-misused-promises": "error",
+		"typescript/no-namespace": "error",
+		"typescript/no-non-null-assertion": "error",
+		"typescript/no-unnecessary-condition": "error",
+		"typescript/no-unnecessary-type-assertion": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/only-throw-error": "error",
+		"typescript/prefer-literal-enum-member": "error",
+		"typescript/switch-exhaustiveness-check": "error",
+		"unicorn/no-useless-switch-case": "error"
+	}
+}

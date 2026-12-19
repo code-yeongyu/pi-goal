@@ -36,12 +36,12 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.5.0
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Check (tsgo + biome + no-excuse)
+      - name: Check (tsc + type-aware Bun lint + Bun fmt)
         run: bun run check
 
       - name: Unit tests
@@ -66,6 +66,14 @@ jobs:
 
       - name: Install with npm
         run: npm ci
+
+      - name: Setup Bun for lint and formatter checks
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Check npm-installed dependencies
+        run: npm run check
 
       - name: Unit tests
         run: npm test
