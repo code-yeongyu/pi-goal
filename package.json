@@ -26,6 +26,11 @@
 			"./src/index.ts"
 		]
 	},
+	"files": [
+		"src/**/*.ts",
+		"CHANGELOG.md",
+		"SKILL.md"
+	],
 	"scripts": {
 		"test": "vitest --run",
 		"test:watch": "vitest",

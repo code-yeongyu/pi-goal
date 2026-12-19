@@ -1,3 +1,21 @@
+import { relative, sep } from "node:path";
+
+// Keep the original scanner's exclusions local to this plugin. Bun's native
+// checks still apply to source files in these directories.
+const ignoredDirectories = new Set([
+	".git",
+	".hg",
+	".svn",
+	".next",
+	".nuxt",
+	".turbo",
+	".yarn",
+	"coverage",
+	"dist",
+	"build",
+	"node_modules",
+]);
+
 // Bun supplies the parsed tokens (without trivia) and comments separately.
 type Token = { value: string };
 type RuleContext = {
@@ -13,6 +31,8 @@ function rule(check: (context: RuleContext, program: unknown) => void) {
 	return {
 		create(context: RuleContext) {
 			if (/\.d\.[cm]?ts$/.test(context.filename)) return {};
+			const parts = relative(process.cwd(), context.filename).split(sep);
+			if (parts.some((part) => ignoredDirectories.has(part))) return {};
 			return { Program: (program: unknown) => check(context, program) };
 		},
 	};

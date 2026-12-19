@@ -1,6 +1,6 @@
 {
 	"plugins": ["typescript", "unicorn", "oxc"],
-	"jsPlugins": ["./scripts/no-excuse.ts"],
+	"jsPlugins": ["./scripts/no-excuse.ts", "./scripts/preset.ts"],
 	"options": {
 		"typeAware": true
 	},
@@ -8,8 +8,10 @@
 		"correctness": "error"
 	},
 	"rules": {
+		"accessor-pairs": "error",
 		"array-callback-return": "error",
 		"default-case-last": "error",
+		"default-param-last": "error",
 		"eqeqeq": [
 			"error",
 			"always",
@@ -17,7 +19,9 @@
 				"null": "ignore"
 			}
 		],
+		"no-array-constructor": "error",
 		"no-case-declarations": "error",
+		"no-cond-assign": ["error", "always"],
 		"no-constructor-return": "error",
 		"no-control-regex": "off",
 		"no-dupe-args": "error",
@@ -27,48 +31,168 @@
 				"allowSeparateTypeImports": true
 			}
 		],
+		"no-else-return": "error",
 		"no-empty": "error",
 		"no-excuse/no-any-assertion": "error",
 		"no-excuse/no-enum": "error",
 		"no-excuse/no-ts-expect-error": "error",
 		"no-excuse/no-ts-ignore": "error",
 		"no-excuse/no-unknown-assertion": "error",
+		"no-extend-native": "error",
+		"no-extra-label": "error",
 		"no-fallthrough": "error",
 		"no-inner-declarations": "error",
 		"no-label-var": "error",
+		"no-labels": [
+			"error",
+			{
+				"allowLoop": true,
+				"allowSwitch": true
+			}
+		],
+		"no-lone-blocks": "error",
+		"no-multi-assign": "error",
+		"no-multi-str": "error",
+		"no-new-func": "error",
 		"no-new-wrappers": "error",
+		"no-object-constructor": "error",
 		"no-octal": "error",
+		"no-param-reassign": "error",
+		"no-proto": "error",
 		"no-prototype-builtins": "error",
 		"no-redeclare": "error",
 		"no-regex-spaces": "error",
+		"no-restricted-syntax": [
+			"error",
+			{
+				"selector": "VariableDeclaration[kind='let']:not(ForOfStatement > *, ForInStatement > *) > VariableDeclarator[init=null] > Identifier:not([typeAnnotation])",
+				"message": "Give an uninitialized variable an explicit type."
+			},
+			{
+				"selector": "AssignmentExpression:not(ExpressionStatement > *, ForStatement > *, IfStatement > *, ReturnStatement > *)",
+				"message": "Do not assign within an expression."
+			},
+			{
+				"selector": "TemplateLiteral[expressions.length=0]:not(TaggedTemplateExpression > *, :has(TemplateElement[value.raw=/[\\n\\r'\"\\\\]/]))",
+				"message": "Use an ordinary string instead of a template without substitutions."
+			}
+		],
+		"no-return-assign": ["error", "always"],
 		"no-self-compare": "error",
-		"no-sequences": "error",
+		"no-sequences": [
+			"error",
+			{
+				"allowInParentheses": false
+			}
+		],
 		"no-template-curly-in-string": "error",
+		"no-undef": "error",
+		"no-undef-init": "error",
 		"no-unexpected-multiline": "error",
+		"no-unmodified-loop-condition": "error",
+		"no-unneeded-ternary": "error",
 		"no-unsafe-finally": "error",
+		"no-unused-vars": [
+			"error",
+			{
+				"args": "all",
+				"argsIgnorePattern": "^_",
+				"caughtErrors": "all",
+				"caughtErrorsIgnorePattern": "^_"
+			}
+		],
+		"no-use-before-define": [
+			"error",
+			{
+				"functions": false,
+				"typedefs": false,
+				"ignoreTypeReferences": true
+			}
+		],
+		"no-useless-assignment": "error",
+		"no-useless-call": "error",
+		"no-useless-computed-key": "error",
+		"no-useless-concat": "error",
 		"no-useless-constructor": "error",
 		"no-var": "error",
+		"no-void": "error",
+		"one-var": ["error", "never"],
+		"oxc/approx-constant": "error",
+		"oxc/misrefactored-assign-op": "error",
+		"oxc/no-accumulating-spread": "error",
+		"oxc/no-const-enum": "error",
+		"prefer-arrow-callback": "error",
 		"prefer-const": "error",
 		"prefer-exponentiation-operator": "error",
 		"prefer-numeric-literals": "error",
 		"prefer-regex-literals": "error",
 		"prefer-rest-params": "error",
+		"prefer-template": "error",
+		"preset/no-flat-map-identity": "error",
+		"preset/no-string-case-mismatch": "error",
+		"preset/no-this-in-static": "error",
+		"sort-imports": [
+			"error",
+			{
+				"ignoreCase": true,
+				"ignoreDeclarationSort": true
+			}
+		],
+		"strict": ["error", "never"],
 		"typescript/consistent-type-exports": "error",
 		"typescript/consistent-type-imports": "error",
 		"typescript/no-empty-interface": "off",
+		"typescript/no-empty-object-type": [
+			"error",
+			{
+				"allowInterfaces": "always"
+			}
+		],
 		"typescript/no-explicit-any": "error",
 		"typescript/no-extraneous-class": "error",
+		"typescript/no-import-type-side-effects": "error",
 		"typescript/no-inferrable-types": "error",
+		"typescript/no-invalid-void-type": "error",
 		"typescript/no-misused-promises": "error",
 		"typescript/no-namespace": "error",
 		"typescript/no-non-null-assertion": "error",
 		"typescript/no-unnecessary-condition": "error",
+		"typescript/no-unnecessary-template-expression": "error",
 		"typescript/no-unnecessary-type-assertion": "error",
 		"typescript/no-unnecessary-type-constraint": "error",
 		"typescript/no-unsafe-function-type": "error",
 		"typescript/only-throw-error": "error",
+		"typescript/prefer-for-of": "error",
+		"typescript/prefer-function-type": "error",
 		"typescript/prefer-literal-enum-member": "error",
+		"typescript/prefer-optional-chain": "error",
 		"typescript/switch-exhaustiveness-check": "error",
-		"unicorn/no-useless-switch-case": "error"
-	}
+		"unicorn/no-accessor-recursion": "error",
+		"unicorn/no-array-for-each": "error",
+		"unicorn/no-document-cookie": "error",
+		"unicorn/no-instanceof-array": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/prefer-array-flat-map": "error",
+		"unicorn/prefer-date-now": "error",
+		"unicorn/prefer-number-properties": "error",
+		"unicorn/require-number-to-fixed-digits-argument": "error",
+		"unicorn/throw-new-error": "error"
+	},
+	"env": {
+		"node": true
+	},
+	"overrides": [
+		{
+			"files": ["**/*.test.ts", "**/*.spec.ts", "test/**/*.ts"],
+			"plugins": ["typescript", "unicorn", "oxc", "vitest"],
+			"rules": {
+				"vitest/no-disabled-tests": "error",
+				"vitest/no-focused-tests": "error",
+				"vitest/no-identical-title": "error",
+				"vitest/valid-expect": "error",
+				"vitest/valid-describe-callback": "error",
+				"vitest/valid-title": "error"
+			}
+		}
+	]
 }

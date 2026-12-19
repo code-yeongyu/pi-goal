@@ -4,7 +4,9 @@
 
 ### Changed
 
-- CI uses Bun 1.4.4 (was 1.4.2).
+- Development and CI use Bun 1.5.0's built-in type-aware lint and formatter, including the five no-excuse rules, and TypeScript 7.1.2's `tsc` instead of the native preview.
+- Tests use Pi 1.10.0 and Vitest/coverage 5.1.2. Runtime peer ranges and the Node 22.19.0 minimum are unchanged.
+- The npm package includes extension sources, the skill and documentation, not development checks, lockfiles or CI configuration.
 
 ## 0.3.1
 
