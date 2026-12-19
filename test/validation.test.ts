@@ -12,6 +12,20 @@ describe("validateObjective", () => {
 		});
 	});
 
+	it("counts code points rather than UTF-16 units or grapheme clusters", () => {
+		const objective = "👍🏽".repeat(MAX_OBJECTIVE_LENGTH / 2);
+		const fileName = "🚀.txt";
+		const marker = `… [truncated; full objective: ${fileName}]`;
+		const budget = MAX_OBJECTIVE_LENGTH - Array.from(marker).length;
+
+		expect(validateObjective(objective, fileName)).toEqual({ objective, truncated: false });
+		expect(validateObjective(`${objective}x`, fileName)).toEqual({
+			objective: objective.slice(0, budget * 2) + marker,
+			truncated: true,
+			fullTextFileName: fileName,
+		});
+	});
+
 	it("reserves marker space and cuts at a nearby whitespace boundary", () => {
 		const objective = `${"word ".repeat(839)}words`;
 		const fullTextFileName = "thread%2Fwith%20space.objective-full.txt";
@@ -20,10 +34,10 @@ describe("validateObjective", () => {
 		const validated = validateObjective(objective, fullTextFileName);
 
 		expect(validated).toMatchObject({ truncated: true, fullTextFileName });
-		expect([...validated.objective].length).toBeLessThanOrEqual(MAX_OBJECTIVE_LENGTH);
+		expect(Array.from(validated.objective).length).toBeLessThanOrEqual(MAX_OBJECTIVE_LENGTH);
 		expect(validated.objective.endsWith(marker)).toBe(true);
 		const payload = validated.objective.slice(0, -marker.length);
-		expect([...payload].length).toBeGreaterThanOrEqual(MAX_OBJECTIVE_LENGTH - [...marker].length - 200);
+		expect(Array.from(payload).length).toBeGreaterThanOrEqual(MAX_OBJECTIVE_LENGTH - Array.from(marker).length - 200);
 		expect(payload.endsWith(" ")).toBe(false);
 	});
 
@@ -31,7 +45,7 @@ describe("validateObjective", () => {
 		const objective = "a".repeat(5_000);
 		const fullTextFileName = "thread.objective-full.txt";
 		const marker = `… [truncated; full objective: ${fullTextFileName}]`;
-		const payloadBudget = MAX_OBJECTIVE_LENGTH - [...marker].length;
+		const payloadBudget = MAX_OBJECTIVE_LENGTH - Array.from(marker).length;
 
 		expect(validateObjective(objective, fullTextFileName)).toEqual({
 			objective: `${"a".repeat(payloadBudget)}${marker}`,

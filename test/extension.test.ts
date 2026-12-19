@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 
 import type { AgentToolResult, ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { goalFilePath, readGoal } from "../src/goal/store.js";
 import type { GoalStoreRef } from "../src/goal/types.js";
 import piGoalExtension from "../src/index.js";
@@ -48,7 +49,7 @@ type EventPayload = {
 	messages?: unknown[];
 };
 
-type EventHandler = (event: EventPayload, ctx: GoalContext) => unknown | Promise<unknown>;
+type EventHandler = (event: EventPayload, ctx: GoalContext) => unknown;
 
 type NotifyType = "info" | "warning" | "error";
 type SelectCall = { title: string; options: string[] };
@@ -821,11 +822,13 @@ function createExtensionApi(
 		registerMessageRenderer() {},
 		registerMarkdownTransformer() {},
 		registerEntryRenderer() {},
+		registerToolRenderer() {},
 		sendMessage(message, options) {
+			if (typeof message.content !== "string") throw new Error("Expected a text continuation prompt");
 			sentMessages.push({
 				message: {
 					customType: message.customType,
-					content: String(message.content),
+					content: message.content,
 					display: message.display,
 				},
 				options: options ?? {},
@@ -833,19 +836,27 @@ function createExtensionApi(
 		},
 		sendUserMessage() {},
 		appendEntry() {},
+		appendUsage() {},
 		setSessionName() {},
 		getSessionName() {
 			return undefined;
 		},
 		setLabel() {},
 		async exec() {
-			return { stdout: "", stderr: "", code: 0, killed: false };
+			return { stdout: "", stderr: "", code: 0, killed: false, truncated: false };
 		},
 		getActiveTools() {
 			return [];
 		},
 		getAllTools() {
 			return [];
+		},
+		registerPendingNamespace() {},
+		getPendingNamespaces() {
+			return [];
+		},
+		getSettings() {
+			return {};
 		},
 		setActiveTools() {},
 		getCommands() {
@@ -860,6 +871,13 @@ function createExtensionApi(
 		setThinkingLevel() {},
 		registerProvider() {},
 		unregisterProvider() {},
+		registerMcpServer() {},
+		unregisterMcpServer() {},
+		getMcpServers() {
+			return [];
+		},
+		registerVirtualModel() {},
+		unregisterVirtualModel() {},
 		events: {
 			emit() {},
 			on() {

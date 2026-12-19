@@ -63,7 +63,7 @@ describe("goal store (budget-free)", () => {
 		const goal = await createGoal(ref, objective);
 
 		const fullTextFilePath = join(ref.baseDir, `${encodeURIComponent(ref.threadId)}.objective-full.txt`);
-		expect([...goal.objective].length).toBeLessThanOrEqual(4_000);
+		expect(Array.from(goal.objective).length).toBeLessThanOrEqual(4_000);
 		expect(goal.objective).toContain("[truncated; full objective:");
 		expect(await readFile(fullTextFilePath, "utf8")).toBe(objective);
 	});

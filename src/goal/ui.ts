@@ -1,4 +1,5 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
+
 import { formatGoalElapsedSeconds } from "./format.js";
 import type { Goal } from "./types.js";
 

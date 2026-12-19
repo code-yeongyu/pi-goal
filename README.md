@@ -50,20 +50,27 @@ If an active turn ends with `ctx.signal.aborted`, pi-goal records `user interrup
 ## Development
 
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run check
 bun run test
-npm pack --dry-run
+npm pack --dry-run --ignore-scripts
 ```
 
-Consumers that install with npm can still use the lockfile:
+For an npm checkout, `npm ci` uses `package-lock.json` instead of `bun.lock`. Development checks and lint regression tests require Bun 1.5.0 with either package manager. Installing the published extension does not require Bun.
 
 ```bash
 npm ci
+npm run check
 npm test
 ```
 
-The implementation is strict TypeScript and mirrors sibling pi extension metadata, CI, and package layout. `bun run check` runs `tsgo --noEmit`, `biome check .`, and the TypeScript no-excuse checker.
+`bun run check` runs TypeScript 7.1.2 (`tsc --noEmit`), `bun lint --no-script --type-aware` and `bun fmt --no-script --check`. Bun loads the five no-excuse rules from `scripts/no-excuse.ts` through `.oxlintrc.json`. `scripts/preset.ts` uses the same Bun syntax tree for identity `flatMap` callbacks, mismatched case comparisons and `this` in static members. No separate checker is needed.
+
+`test/lint.test.ts` checks the migration from the previous recommended preset. It asserts the diagnostic IDs for explicit `any`, non-null assertions, value imports of types, `let` instead of `const`, and representative preset violations. It also checks that bare Node imports, literal member keys, control-character regexes and empty interfaces remain allowed. Declaration files are exempt from the five no-excuse rules only.
+
+### Packaging
+
+Keep `pi.extensions` pointing to `src/index.ts` and the Pi and TypeBox peer ranges independent of the development pins. Before a release, check both lockfiles in separate clean checkouts and inspect `npm pack --dry-run --ignore-scripts`. The package should contain the TypeScript sources, `SKILL.md`, package metadata, README, changelog and license only. CI checks packages but does not publish them.
 
 ## Related
 
